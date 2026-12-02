@@ -17,7 +17,7 @@ import {
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { DEFAULT_TAILWIND_PASSWORD_LABELS, TailwindSize } from '../../models';
+import { DEFAULT_TAILWIND_PASSWORD_LABELS, TailwindHeroicon, TailwindSize } from '../../models';
 import { TAILWIND_PASSWORD_LABELS, TAILWIND_COMPONENTS_SIZE } from '../../tokens';
 import { TailwindSafeHtmlPipe } from '../../pipes/safehtml/safehtml.pipe';
 import { TailwindIcon } from '../icon/icon.component';
@@ -66,6 +66,8 @@ export class TailwindInputPassword extends TailwindComponent implements ControlV
   readonly feedback = input<boolean>(false);
   /** Show toggle to reveal/hide password */
   readonly toggleMask = input<boolean>(false);
+  /** Icon rendered inside the field, before the text. */
+  readonly prefixIcon = input<TailwindHeroicon | undefined>(undefined);
   /** Override prompt label from theme token */
   readonly promptLabel = input<string | undefined>(undefined);
   /** Override weak strength label from theme token */
@@ -108,7 +110,9 @@ export class TailwindInputPassword extends TailwindComponent implements ControlV
 
   readonly inputType = computed(() => (this.masked() ? 'password' : 'text'));
 
-  readonly inputPaddingClass = computed(() => (this.toggleMask() ? 'pr-10' : ''));
+  readonly inputPaddingClass = computed(() =>
+    [this.prefixIcon() ? 'pl-9' : '', this.toggleMask() ? 'pr-10' : ''].filter(Boolean).join(' ')
+  );
 
   readonly toggleIcon = computed(() => (this.masked() ? 'eye' : 'eye-slash'));
 

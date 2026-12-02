@@ -40,6 +40,16 @@ import { TailwindInputPassword } from 'angular-tailwind-components';
 export class ExampleComponent {}
 ```
 
+## Prefix icon
+
+`prefixIcon` renders a decorative icon before the text, as in `tailwind-input`; it works together with `toggleMask`.
+
+<Canvas of={InputPasswordStories.WithPrefixIcon} />
+
+```html
+<tailwind-input-password label="Password" prefixIcon="lock-closed" [toggleMask]="true" />
+```
+
 ## Global labels with `provideTailwindConfig`
 
 ```typescript

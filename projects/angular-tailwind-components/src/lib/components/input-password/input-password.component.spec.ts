@@ -97,6 +97,31 @@ describe('TailwindInputPassword', () => {
     expect(input.type).toBe('text');
   });
 
+  it('should not render a prefix icon by default', () => {
+    expect(fixture.nativeElement.querySelector('.relative > tailwind-icon')).toBeNull();
+    expect(fixture.nativeElement.querySelector('input').className).not.toContain('pl-9');
+  });
+
+  it('should render a decorative prefix icon and pad the input when prefixIcon is set', () => {
+    fixture.componentRef.setInput('prefixIcon', 'lock-closed');
+    fixture.detectChanges();
+
+    const icon: HTMLElement | null = fixture.nativeElement.querySelector('.relative > tailwind-icon');
+    expect(icon).toBeTruthy();
+    expect(icon?.querySelector('[aria-hidden="true"]')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('input').className).toContain('pl-9');
+  });
+
+  it('should keep both paddings with prefixIcon and toggleMask', () => {
+    fixture.componentRef.setInput('prefixIcon', 'lock-closed');
+    fixture.componentRef.setInput('toggleMask', true);
+    fixture.detectChanges();
+
+    const className = fixture.nativeElement.querySelector('input').className;
+    expect(className).toContain('pl-9');
+    expect(className).toContain('pr-10');
+  });
+
   it('should show feedback panel in overlay on focus when feedback is enabled', async () => {
     fixture.componentRef.setInput('feedback', true);
     component.writeValue('abc123');

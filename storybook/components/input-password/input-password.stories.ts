@@ -12,7 +12,8 @@ const meta: Meta<TailwindInputPassword> = {
     errorText: { control: 'text' },
     hasError: { control: 'boolean' },
     feedback: { control: 'boolean' },
-    toggleMask: { control: 'boolean' }
+    toggleMask: { control: 'boolean' },
+    prefixIcon: { control: 'text' }
   }
 };
 export default meta;
@@ -44,6 +45,15 @@ export const WithToggleMask: StoryObj<TailwindInputPassword> = {
   parameters: { controls: { exclude: ['hasError', 'errorText'] } },
   args: {
     ...WithFeedback.args,
+    toggleMask: true
+  }
+};
+
+export const WithPrefixIcon: StoryObj<TailwindInputPassword> = {
+  parameters: { controls: { exclude: ['feedback', 'hasError', 'errorText'] } },
+  args: {
+    ...Basic.args,
+    prefixIcon: 'lock-closed',
     toggleMask: true
   }
 };

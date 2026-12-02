@@ -9,20 +9,47 @@
     "angular-tailwind-components": {
       "projectType": "library",
       "root": "projects/angular-tailwind-components",
-      "sourceRoot": "projects/angular-tailwind-components/src",
+      "sourceRoot": "projects/angular-tailwind-components",
       "prefix": "tailwind",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/angular-tailwind-components/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/angular-tailwind-components/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/angular-tailwind-components/tsconfig.lib.json",
+            "outputPath": "dist/angular-tailwind-components",
+            "assets": [
+              {
+                "glob": "LICENSE",
+                "input": "projects/angular-tailwind-components",
+                "output": "."
+              },
+              {
+                "glob": "README.md",
+                "input": "projects/angular-tailwind-components",
+                "output": "."
+              },
+              {
+                "glob": "**/*.svg",
+                "input": "projects/angular-tailwind-components/icons",
+                "output": "icons"
+              },
+              {
+                "glob": "tailwind.css",
+                "input": "projects/angular-tailwind-components/src/lib/styles",
+                "output": "styles"
+              }
+            ],
+            "allowedNonPeerDependencies": ["tslib", "tailwind-merge"]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",
